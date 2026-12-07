@@ -10,3 +10,28 @@ Save the board again and open it in a separate window to continue the reading.
 
 Run the existing tests with `node --test --test-reporter=tap test/glass.test.mjs`.
 The application and tests use files and tools already present in the environment.
+
+Stage texture (4×1 transparent-edge strip)
+------------------------------------------
+After Mounting Crossing and drawing the full reference, use the new
+"Stage texture · 4×1 transparent-edge strip" section:
+
+  * The strip is cut from the real board at row y=1, columns x=0..5.
+  * Two coverage-sampled drafts are shown: left box start L=-1 (N=4, D=0,
+    symmetric half-coverage fade) and L=0 (N=3, D=223, compact with an all-zero
+    fourth texel).
+  * The work-order tickets apply limits N (non-zero alpha texels) and D
+    (outer alpha difference): baseline N<=4/D<=223 adopts L=-1; N<=3 forces L=0;
+    D=0 forces L=-1; N<=3 together with D=0 has no compliant draft and blocks
+    export ("当前单不能导出").
+  * Switch the live background between (20,40,80) and (240,80,20), press
+    "Read stage windows": Standard window reads output column 0 (matched
+    against the column-0 same-background control), Offset reads column 1,
+    Covered returns no data and stays pending.
+  * "Export adopted 4×1 PNG" downloads the real map; each draft card also has
+    its own export button.
+
+See STAGE-WORKORDER.md for the exact coverage math, pixel tables, composite
+read values, artifacts and reproduction commands. Automated evidence lives in
+verify/ (drive_stage.py, check_exports.py) and evidence/; the stage logic has
+its own tests in test/stage.test.mjs.

@@ -38,12 +38,21 @@ function chunk(tag, data) {
   return [...u32(data.length), ...name, ...data, ...u32(crc([...name, ...data]))];
 }
 
-export async function encodePNG(raster) {
-  if (raster.length !== width * height || raster.some(pixel => pixel.length !== 4 || pixel.some(byte => !Number.isInteger(byte) || byte < 0 || byte > 255))) throw new Error('Use a complete RGBA camera frame.');
+export async function encodeRGBAPNG(raster, pngWidth, pngHeight) {
+  if (!Number.isInteger(pngWidth) || !Number.isInteger(pngHeight) || pngWidth <= 0 || pngHeight <= 0) {
+    throw new RangeError('PNG dimensions must be positive integers.');
+  }
+  if (raster.length !== pngWidth * pngHeight || raster.some(pixel => pixel.length !== 4 || pixel.some(byte => !Number.isInteger(byte) || byte < 0 || byte > 255))) {
+    throw new Error('Use a complete RGBA frame.');
+  }
   const scanlines = [];
-  for (let row = 0; row < height; row += 1) scanlines.push(0, ...raster.slice(row * width, (row + 1) * width).flat());
+  for (let row = 0; row < pngHeight; row += 1) scanlines.push(0, ...raster.slice(row * pngWidth, (row + 1) * pngWidth).flat());
   const compressed = await new Response(new Blob([Uint8Array.from(scanlines)]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer();
   return Uint8Array.from([137,80,78,71,13,10,26,10,
-    ...chunk('IHDR', [...u32(width), ...u32(height), 8, 6, 0, 0, 0]),
+    ...chunk('IHDR', [...u32(pngWidth), ...u32(pngHeight), 8, 6, 0, 0, 0]),
     ...chunk('IDAT', Array.from(new Uint8Array(compressed))), ...chunk('IEND', [])]);
+}
+
+export async function encodePNG(raster) {
+  return encodeRGBAPNG(raster, width, height);
 }

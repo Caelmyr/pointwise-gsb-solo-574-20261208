@@ -30,6 +30,52 @@
       <label>Inspect camera column<select id="column"></select></label>
       <p id="point" class="status"></p>
     </section>
+    <section id="stage" class="stage-section" aria-labelledby="stage-title">
+      <div class="section-head">
+        <h2 id="stage-title">Stage texture · 4×1 transparent-edge strip <span class="zh">舞台小贴图</span></h2>
+        <output id="stage-source">Render the real board first</output>
+      </div>
+      <p id="stage-hint" class="status">Mount <strong>Crossing</strong> and click <strong>Draw full reference</strong>. The strip is cut from the real board at row y=1, columns x=0…5 (six half-open unit cells); everything outside that crop stays fully transparent. The original board is never changed.</p>
+      <div class="stage-preview-grid">
+        <figure class="stage-figure">
+          <canvas id="stage-thumb" width="4" height="1" aria-label="Real adopted 4 by 1 stage PNG enlarged with nearest neighbour"></canvas>
+          <figcaption id="stage-thumb-caption">Real thumbnail of the adopted 4×1 PNG · checker = transparency</figcaption>
+        </figure>
+        <figure class="stage-figure">
+          <canvas id="stage-screen" width="320" height="80" aria-label="Performance screen showing the texture composited over the selected background"></canvas>
+          <figcaption>Performance screen · delivered PNG composited over <strong id="stage-bg-name">(20, 40, 80)</strong></figcaption>
+        </figure>
+      </div>
+      <div class="actions stage-bg-row" role="group" aria-label="Live background for the performance screen">
+        <span class="stage-field-label">Live background <span class="zh">现场背景</span></span>
+        <button type="button" id="bg-blue" class="bg-btn" data-bg="20,40,80" aria-pressed="true"><i class="bg-swatch" style="background:rgb(20,40,80)"></i>(20,40,80) deep blue</button>
+        <button type="button" id="bg-orange" class="bg-btn" data-bg="240,80,20" aria-pressed="false"><i class="bg-swatch" style="background:rgb(240,80,20)"></i>(240,80,20) burnt orange</button>
+      </div>
+      <div class="stage-order-box">
+        <div class="actions">
+          <label class="stage-limit">Effective texel cap N ≤ <input id="order-n" type="number" min="1" max="4" step="1" value="4" inputmode="numeric"></label>
+          <label class="stage-limit">Outer alpha difference D ≤ <input id="order-d" type="number" min="0" max="255" step="1" value="223" inputmode="numeric"></label>
+          <button type="button" id="stage-adopt" class="primary">Adopt compliant draft <span class="zh">采用合规稿</span></button>
+          <button type="button" id="stage-export" disabled>Export adopted 4×1 PNG <span class="zh">导出 PNG</span></button>
+        </div>
+        <div class="actions ticket-row" role="group" aria-label="Work-order limits">
+          <button type="button" id="ticket-baseline" class="ticket-btn">Work order baseline · N≤4, D≤223</button>
+          <button type="button" id="ticket-n3" class="ticket-btn">Extreme ticket A · tighten N≤3</button>
+          <button type="button" id="ticket-d0" class="ticket-btn">Extreme ticket B · tighten D=0</button>
+          <button type="button" id="ticket-both" class="ticket-btn danger">Both tightened · N≤3 and D=0</button>
+        </div>
+        <p id="stage-adoption" class="status" aria-live="polite">No draft adopted yet.</p>
+      </div>
+      <div id="stage-drafts" class="draft-grid"></div>
+      <div class="stage-windows">
+        <div class="section-head">
+          <h3>Real window reads <span class="zh">真实窗读 · 标准窗抓列0 / 偏窗抓列1 / 遮窗无数据</span></h3>
+          <div class="actions"><button type="button" id="stage-read" class="primary">Read stage windows <span class="zh">读窗</span></button></div>
+        </div>
+        <ol id="stage-readings" class="stage-readings"></ol>
+        <p id="stage-verdict" class="status">Adopt a draft and choose a background, then read the windows. Changing draft or background requires new evidence.</p>
+      </div>
+    </section>
     <section aria-labelledby="monitor-title">
       <div class="section-head"><h2 id="monitor-title">Display receipt</h2><output id="verdict">Connect a display</output></div>
       <div class="actions"><label>Display<select id="display"><option>Verified</option><option>Offset</option><option>Covered</option></select></label><button id="connect">Connect rendered board</button><button id="capture" class="primary">Read next window</button><button id="ticket">Export receipt</button></div>

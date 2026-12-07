@@ -1,0 +1,54 @@
+# Glass Sort stage texture — independent verification
+
+Checks: 50 · passed: 50 · failed: 0
+
+- ✅ PASS **extreme-ticket-N3-left0.png is 4x1 RGBA** — size=(4, 1) mode=RGBA bytes=81
+- ✅ PASS **extreme-ticket-N3-left0.png pixels match coverage spec (Math.round convention)** — got=[(156, 75, 103, 223), (129, 82, 133, 223), (70, 140, 155, 223), (0, 0, 0, 0)]
+- ✅ PASS **extreme-ticket-N3-left0.png metrics N/D** — N=3 D=223
+- ✅ PASS **extreme-ticket-D0-left-1.png is 4x1 RGBA** — size=(4, 1) mode=RGBA bytes=82
+- ✅ PASS **extreme-ticket-D0-left-1.png pixels match coverage spec (Math.round convention)** — got=[(156, 75, 103, 112), (156, 75, 103, 223), (87, 103, 168, 223), (67, 162, 136, 112)]
+- ✅ PASS **extreme-ticket-D0-left-1.png metrics N/D** — N=4 D=0
+- ✅ PASS **baseline-adopted-minus1-4x1.png is 4x1 RGBA** — size=(4, 1) mode=RGBA bytes=82
+- ✅ PASS **baseline-adopted-minus1-4x1.png pixels match coverage spec (Math.round convention)** — got=[(156, 75, 103, 112), (156, 75, 103, 223), (87, 103, 168, 223), (67, 162, 136, 112)]
+- ✅ PASS **baseline-adopted-minus1-4x1.png metrics N/D** — N=4 D=0
+- ✅ PASS **board-glass-sort-8x3.png is 8x3 RGBA** — size=(8, 3) mode=RGBA
+- ✅ PASS **board PNG first row-0 pixel is Crossing x0** — (156, 75, 103, 223)
+- ✅ PASS **board PNG row y=1 x=5 crop source** — (67, 162, 136, 223)
+- ✅ PASS **four background/draft read evidence sets** — count=4
+- ✅ PASS **n3-read-blue: standard reads col0 RGBA from delivered PNG** — page=[156, 75, 103, 223] png=[156, 75, 103, 223]
+- ✅ PASS **n3-read-blue: standard composite matches independent Pillow/rule calc** — page=[139, 71, 100] expected=[139, 71, 100]
+- ✅ PASS **n3-read-blue: standard control identical and match flag** — control=[139, 71, 100] match=True
+- ✅ PASS **n3-read-blue: offset really captures column 1** — col=1 rgb=[115, 77, 126] expected=[115, 77, 126]
+- ✅ PASS **n3-read-blue: covered window has no data** — {'window': 'covered', 'column': None, 'rgba': None, 'rgb': None, 'control': None, 'missing': True, 'match': None}
+- ✅ PASS **n3-read-blue: on-screen canvas block centres equal exact composites** — canvas=[[139, 71, 100], [115, 77, 126], [64, 127, 146], [20, 40, 80]] expected=[[139, 71, 100], [115, 77, 126], [64, 127, 146], [20, 40, 80]]
+- ✅ PASS **n3-read-blue: thumbnail canvas backing preserves alpha and RGB within premult rounding** — thumb=[[156, 75, 103, 223], [129, 82, 133, 223], [70, 140, 156, 223], [0, 0, 0, 0]] png=[(156, 75, 103, 223), (129, 82, 133, 223), (70, 140, 155, 223), (0, 0, 0, 0)]
+- ✅ PASS **n3-read-orange: standard reads col0 RGBA from delivered PNG** — page=[156, 75, 103, 223] png=[156, 75, 103, 223]
+- ✅ PASS **n3-read-orange: standard composite matches independent Pillow/rule calc** — page=[167, 76, 93] expected=[167, 76, 93]
+- ✅ PASS **n3-read-orange: standard control identical and match flag** — control=[167, 76, 93] match=True
+- ✅ PASS **n3-read-orange: offset really captures column 1** — col=1 rgb=[143, 82, 119] expected=[143, 82, 119]
+- ✅ PASS **n3-read-orange: covered window has no data** — {'window': 'covered', 'column': None, 'rgba': None, 'rgb': None, 'control': None, 'missing': True, 'match': None}
+- ✅ PASS **n3-read-orange: on-screen canvas block centres equal exact composites** — canvas=[[167, 76, 93], [143, 82, 119], [91, 132, 138], [240, 80, 20]] expected=[[167, 76, 93], [143, 82, 119], [91, 132, 138], [240, 80, 20]]
+- ✅ PASS **n3-read-orange: thumbnail canvas backing preserves alpha and RGB within premult rounding** — thumb=[[156, 75, 103, 223], [129, 82, 133, 223], [70, 140, 156, 223], [0, 0, 0, 0]] png=[(156, 75, 103, 223), (129, 82, 133, 223), (70, 140, 155, 223), (0, 0, 0, 0)]
+- ✅ PASS **d0-read-blue: standard reads col0 RGBA from delivered PNG** — page=[156, 75, 103, 112] png=[156, 75, 103, 112]
+- ✅ PASS **d0-read-blue: standard composite matches independent Pillow/rule calc** — page=[80, 55, 90] expected=[80, 55, 90]
+- ✅ PASS **d0-read-blue: standard control identical and match flag** — control=[80, 55, 90] match=True
+- ✅ PASS **d0-read-blue: offset really captures column 1** — col=1 rgb=[139, 71, 100] expected=[139, 71, 100]
+- ✅ PASS **d0-read-blue: covered window has no data** — {'window': 'covered', 'column': None, 'rgba': None, 'rgb': None, 'control': None, 'missing': True, 'match': None}
+- ✅ PASS **d0-read-blue: on-screen canvas block centres equal exact composites** — canvas=[[80, 55, 90], [139, 71, 100], [79, 95, 157], [41, 94, 105]] expected=[[80, 55, 90], [139, 71, 100], [79, 95, 157], [41, 94, 105]]
+- ✅ PASS **d0-read-blue: thumbnail canvas backing preserves alpha and RGB within premult rounding** — thumb=[[157, 75, 102, 112], [156, 75, 103, 223], [87, 103, 168, 223], [66, 162, 137, 112]] png=[(156, 75, 103, 112), (156, 75, 103, 223), (87, 103, 168, 223), (67, 162, 136, 112)]
+- ✅ PASS **d0-read-orange: standard reads col0 RGBA from delivered PNG** — page=[156, 75, 103, 112] png=[156, 75, 103, 112]
+- ✅ PASS **d0-read-orange: standard composite matches independent Pillow/rule calc** — page=[203, 78, 56] expected=[203, 78, 56]
+- ✅ PASS **d0-read-orange: standard control identical and match flag** — control=[203, 78, 56] match=True
+- ✅ PASS **d0-read-orange: offset really captures column 1** — col=1 rgb=[167, 76, 93] expected=[167, 76, 93]
+- ✅ PASS **d0-read-orange: covered window has no data** — {'window': 'covered', 'column': None, 'rgba': None, 'rgb': None, 'control': None, 'missing': True, 'match': None}
+- ✅ PASS **d0-read-orange: on-screen canvas block centres equal exact composites** — canvas=[[203, 78, 56], [167, 76, 93], [106, 100, 149], [164, 116, 71]] expected=[[203, 78, 56], [167, 76, 93], [106, 100, 149], [164, 116, 71]]
+- ✅ PASS **d0-read-orange: thumbnail canvas backing preserves alpha and RGB within premult rounding** — thumb=[[157, 75, 102, 112], [156, 75, 103, 223], [87, 103, 168, 223], [66, 162, 137, 112]] png=[(156, 75, 103, 112), (156, 75, 103, 223), (87, 103, 168, 223), (67, 162, 136, 112)]
+- ✅ PASS **baseline adopts minus1**
+- ✅ PASS **N<=3 ticket swaps to zero with change record**
+- ✅ PASS **D=0 ticket swaps back to minus1 with change record**
+- ✅ PASS **both-tight ticket has no adoption/decision**
+- ✅ PASS **both-tight UI message says cannot export** — order N≤3, D≤0: no compliant draft (minus1 N=4>3, D=0; zero N=3, D=223>0) — 当前单不能导出 · this work order cannot export a 4×
+- ✅ PASS **no browser console/page errors** — console=[] page=[]
+- ✅ PASS **browser downloads include both extreme ticket filenames** — ['glass-sort-stage-minus1-4x1-N4-D0.png', 'glass-sort-stage-zero-4x1-N3-D223.png', 'glass-sort.png']
+- ✅ PASS **old Verified monitor still accepts via old alpha path**
+- ✅ PASS **old Covered monitor still goes Pending with missing second window**
