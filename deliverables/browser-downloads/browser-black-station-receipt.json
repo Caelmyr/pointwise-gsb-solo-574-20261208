@@ -1,0 +1,183 @@
+{
+  "schema": "glass-sort.station-receipt/v1",
+  "station": {
+    "id": "black",
+    "label": "Black background station",
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  "receivedPng": {
+    "name": "browser-adopted-strict932.png",
+    "fingerprint": "64a11e81"
+  },
+  "workOrder": {
+    "name": "browser-work-order-strict.json",
+    "fingerprint": "b3364612",
+    "schema": "glass-sort.work-order/v1",
+    "stock": "Crossing"
+  },
+  "identityVerified": true,
+  "identityChecks": [
+    {
+      "id": "schema",
+      "label": "Work-order record schema",
+      "ok": true,
+      "detail": "glass-sort.work-order/v1"
+    },
+    {
+      "id": "dimensions",
+      "label": "PNG is the recorded 8x3 camera",
+      "ok": true,
+      "detail": "png=8x3 scene=8x3"
+    },
+    {
+      "id": "opacity-choices",
+      "label": "Every adopted opacity is one of 1/4, 1/2, 3/4",
+      "ok": true,
+      "detail": "{\"Amber\":\"3/4\",\"Teal\":\"1/4\",\"Violet\":\"1/2\"}"
+    },
+    {
+      "id": "witnesses",
+      "label": "Two integer witnesses inside the camera",
+      "ok": true,
+      "detail": "[[1,1],[6,1]]"
+    },
+    {
+      "id": "limits",
+      "label": "Hard limits are well formed",
+      "ok": true,
+      "detail": "{\"minAmberVisible\":\"9/32\",\"alphaByteClosedRange\":[224,245],\"maxRgbDiff\":54}"
+    },
+    {
+      "id": "pixel-identity",
+      "label": "Received PNG pixels equal recomputed adopted composite",
+      "ok": true,
+      "detail": "24/24 RGBA pixels match"
+    },
+    {
+      "id": "amber-weights",
+      "label": "Recorded Amber witness coefficients recompute from depth",
+      "ok": true,
+      "detail": "recomputed=[3/4, 9/32] recorded=[3/4, 9/32]"
+    },
+    {
+      "id": "min-visible",
+      "label": "Adopted min visible value matches the smaller witness coefficient",
+      "ok": true,
+      "detail": "recomputed=9/32 recorded=9/32"
+    },
+    {
+      "id": "alpha-range",
+      "label": "Recorded alpha byte range matches recomputed frame",
+      "ok": true,
+      "detail": "recomputed=[231,231] recorded=[231,231]"
+    },
+    {
+      "id": "rgb-error",
+      "label": "Recorded max RGB deviation vs all-half reference matches",
+      "ok": true,
+      "detail": "recomputed=54 recorded=54"
+    },
+    {
+      "id": "hard-lines",
+      "label": "Adoption satisfies every hard limit of the ticket",
+      "ok": true,
+      "detail": "minVis 9/32 >= 9/32; alpha [231,231] in [224,245]; ΔRGB 54 <= 54"
+    }
+  ],
+  "acceptanceThreshold": 45,
+  "verdict": "Rejected",
+  "accepted": false,
+  "deviations": [
+    52,
+    44
+  ],
+  "readings": [
+    {
+      "index": 0,
+      "coordinate": [
+        1,
+        1
+      ],
+      "actualRgba": [
+        207,
+        46,
+        63,
+        231
+      ],
+      "referenceRgba": [
+        156,
+        75,
+        103,
+        223
+      ],
+      "background": [
+        0,
+        0,
+        0
+      ],
+      "actualDisplay": [
+        188,
+        42,
+        57
+      ],
+      "referenceDisplay": [
+        136,
+        66,
+        90
+      ],
+      "channelDeltas": [
+        52,
+        24,
+        33
+      ],
+      "deviation": 52,
+      "acceptedPoint": false
+    },
+    {
+      "index": 1,
+      "coordinate": [
+        6,
+        1
+      ],
+      "actualRgba": [
+        104,
+        108,
+        140,
+        231
+      ],
+      "referenceRgba": [
+        67,
+        162,
+        136,
+        223
+      ],
+      "background": [
+        0,
+        0,
+        0
+      ],
+      "actualDisplay": [
+        94,
+        98,
+        127
+      ],
+      "referenceDisplay": [
+        59,
+        142,
+        119
+      ],
+      "channelDeltas": [
+        35,
+        44,
+        8
+      ],
+      "deviation": 44,
+      "acceptedPoint": true
+    }
+  ],
+  "issuedAt": "2026-12-07T17:09:19.015Z"
+}

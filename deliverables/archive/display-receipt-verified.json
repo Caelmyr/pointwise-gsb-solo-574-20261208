@@ -1,0 +1,44 @@
+{
+  "source": "GS-57420002/1-full",
+  "display": "Verified",
+  "serial": "VR-61",
+  "readings": [
+    {
+      "stamp": "VR-61/1",
+      "origin": [
+        1,
+        -1
+      ],
+      "local": [
+        0,
+        2
+      ],
+      "missing": false,
+      "rgba": [
+        156,
+        75,
+        103,
+        223
+      ]
+    },
+    {
+      "stamp": "VR-61/2",
+      "origin": [
+        1,
+        -1
+      ],
+      "local": [
+        3,
+        2
+      ],
+      "missing": false,
+      "rgba": [
+        72,
+        117,
+        173,
+        223
+      ]
+    }
+  ],
+  "result": "Accepted · alpha"
+}

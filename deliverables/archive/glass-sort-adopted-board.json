@@ -1,0 +1,728 @@
+{
+  "version": 1,
+  "state": {
+    "id": "GS-57420001",
+    "scene": {
+      "stock": "Crossing",
+      "width": 8,
+      "height": 3,
+      "panes": [
+        {
+          "name": "Amber",
+          "color": [
+            240,
+            32,
+            32
+          ],
+          "slope": 5,
+          "offset": 0,
+          "opacity": 0.5
+        },
+        {
+          "name": "Teal",
+          "color": [
+            32,
+            235,
+            110
+          ],
+          "slope": -5,
+          "offset": 35,
+          "opacity": 0.5
+        },
+        {
+          "name": "Violet",
+          "color": [
+            50,
+            80,
+            240
+          ],
+          "slope": 0,
+          "offset": 11,
+          "opacity": 0.5
+        }
+      ]
+    },
+    "rendered": {
+      "id": "GS-57420001/2-enhance",
+      "order": null,
+      "raster": [
+        [
+          207,
+          46,
+          63,
+          231
+        ],
+        [
+          207,
+          46,
+          63,
+          231
+        ],
+        [
+          207,
+          46,
+          63,
+          231
+        ],
+        [
+          128,
+          65,
+          149,
+          231
+        ],
+        [
+          106,
+          86,
+          158,
+          231
+        ],
+        [
+          104,
+          108,
+          140,
+          231
+        ],
+        [
+          104,
+          108,
+          140,
+          231
+        ],
+        [
+          104,
+          108,
+          140,
+          231
+        ],
+        [
+          207,
+          46,
+          63,
+          231
+        ],
+        [
+          207,
+          46,
+          63,
+          231
+        ],
+        [
+          207,
+          46,
+          63,
+          231
+        ],
+        [
+          128,
+          65,
+          149,
+          231
+        ],
+        [
+          106,
+          86,
+          158,
+          231
+        ],
+        [
+          104,
+          108,
+          140,
+          231
+        ],
+        [
+          104,
+          108,
+          140,
+          231
+        ],
+        [
+          104,
+          108,
+          140,
+          231
+        ],
+        [
+          207,
+          46,
+          63,
+          231
+        ],
+        [
+          207,
+          46,
+          63,
+          231
+        ],
+        [
+          207,
+          46,
+          63,
+          231
+        ],
+        [
+          128,
+          65,
+          149,
+          231
+        ],
+        [
+          106,
+          86,
+          158,
+          231
+        ],
+        [
+          104,
+          108,
+          140,
+          231
+        ],
+        [
+          104,
+          108,
+          140,
+          231
+        ],
+        [
+          104,
+          108,
+          140,
+          231
+        ]
+      ],
+      "enhancement": {
+        "mode": "ticket",
+        "opacities": {
+          "Amber": "3/4",
+          "Teal": "1/4",
+          "Violet": "1/2"
+        },
+        "witnesses": [
+          [
+            1,
+            1
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "limits": {
+          "minVisible": "9/32",
+          "alphaByteRange": [
+            224,
+            245
+          ],
+          "maxRgbDiff": 54
+        },
+        "metrics": {
+          "opacities": {
+            "Amber": "3/4",
+            "Teal": "1/4",
+            "Violet": "1/2"
+          },
+          "minAmberVisible": "9/32",
+          "minAmberVisibleAt": [
+            6,
+            1
+          ],
+          "amberWitnessCoefficients": [
+            {
+              "at": [
+                1,
+                1
+              ],
+              "coefficient": "3/4"
+            },
+            {
+              "at": [
+                6,
+                1
+              ],
+              "coefficient": "9/32"
+            }
+          ],
+          "alphaBytes": {
+            "min": 231,
+            "max": 231
+          },
+          "maxRgbDiff": 54
+        },
+        "ticket": {
+          "schema": "glass-sort.work-order/v1",
+          "kind": "amber-enhancement-ticket",
+          "stock": "Crossing",
+          "scene": {
+            "stock": "Crossing",
+            "width": 8,
+            "height": 3,
+            "panes": [
+              {
+                "name": "Amber",
+                "color": [
+                  240,
+                  32,
+                  32
+                ],
+                "slope": 5,
+                "offset": 0,
+                "opacity": "1/2"
+              },
+              {
+                "name": "Teal",
+                "color": [
+                  32,
+                  235,
+                  110
+                ],
+                "slope": -5,
+                "offset": 35,
+                "opacity": "1/2"
+              },
+              {
+                "name": "Violet",
+                "color": [
+                  50,
+                  80,
+                  240
+                ],
+                "slope": 0,
+                "offset": 11,
+                "opacity": "1/2"
+              }
+            ]
+          },
+          "witnesses": [
+            [
+              1,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "limits": {
+            "minAmberVisible": "9/32",
+            "alphaByteClosedRange": [
+              224,
+              245
+            ],
+            "maxRgbDiff": 54
+          },
+          "convention": {
+            "depthOrder": "far to near by offset + slope*x, ties by name",
+            "coefficient": "own opacity times transmittance product of nearer panes",
+            "premultipliedRgb": "sum(original color * coefficient)",
+            "alpha": "sum(coefficients)",
+            "straightRgba8": "Math.round(premultipliedRgb / alpha); alpha byte Math.round(255*alpha)",
+            "backgroundDisplay": "round(straightChannel * alphaByte/255 + background * (1 - alphaByte/255))"
+          },
+          "adopted": {
+            "opacities": {
+              "Amber": "3/4",
+              "Teal": "1/4",
+              "Violet": "1/2"
+            },
+            "minAmberVisible": "9/32",
+            "minAmberVisibleAt": [
+              6,
+              1
+            ],
+            "amberWitnessCoefficients": [
+              {
+                "at": [
+                  1,
+                  1
+                ],
+                "coefficient": "3/4"
+              },
+              {
+                "at": [
+                  6,
+                  1
+                ],
+                "coefficient": "9/32"
+              }
+            ],
+            "alphaBytes": {
+              "min": 231,
+              "max": 231
+            },
+            "maxRgbDiff": 54,
+            "selection": "auto: feasible and Pareto-non-dominated; smallest maxRgbDiff, then largest minVisible"
+          },
+          "alternatives": [],
+          "enumeration": {
+            "choicesPerPane": [
+              "1/4",
+              "1/2",
+              "3/4"
+            ],
+            "assignmentsChecked": 27,
+            "feasibleCount": 1
+          }
+        }
+      }
+    },
+    "monitor": null,
+    "commands": [
+      {
+        "type": "full"
+      },
+      {
+        "type": "enhance",
+        "plan": {
+          "mode": "ticket",
+          "opacities": {
+            "Amber": "3/4",
+            "Teal": "1/4",
+            "Violet": "1/2"
+          },
+          "witnesses": [
+            [
+              1,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "limits": {
+            "minVisible": "9/32",
+            "alphaByteRange": [
+              224,
+              245
+            ],
+            "maxRgbDiff": 54
+          },
+          "metrics": {
+            "opacities": {
+              "Amber": "3/4",
+              "Teal": "1/4",
+              "Violet": "1/2"
+            },
+            "minAmberVisible": "9/32",
+            "minAmberVisibleAt": [
+              6,
+              1
+            ],
+            "amberWitnessCoefficients": [
+              {
+                "at": [
+                  1,
+                  1
+                ],
+                "coefficient": "3/4"
+              },
+              {
+                "at": [
+                  6,
+                  1
+                ],
+                "coefficient": "9/32"
+              }
+            ],
+            "alphaBytes": {
+              "min": 231,
+              "max": 231
+            },
+            "maxRgbDiff": 54
+          },
+          "ticket": {
+            "schema": "glass-sort.work-order/v1",
+            "kind": "amber-enhancement-ticket",
+            "stock": "Crossing",
+            "scene": {
+              "stock": "Crossing",
+              "width": 8,
+              "height": 3,
+              "panes": [
+                {
+                  "name": "Amber",
+                  "color": [
+                    240,
+                    32,
+                    32
+                  ],
+                  "slope": 5,
+                  "offset": 0,
+                  "opacity": "1/2"
+                },
+                {
+                  "name": "Teal",
+                  "color": [
+                    32,
+                    235,
+                    110
+                  ],
+                  "slope": -5,
+                  "offset": 35,
+                  "opacity": "1/2"
+                },
+                {
+                  "name": "Violet",
+                  "color": [
+                    50,
+                    80,
+                    240
+                  ],
+                  "slope": 0,
+                  "offset": 11,
+                  "opacity": "1/2"
+                }
+              ]
+            },
+            "witnesses": [
+              [
+                1,
+                1
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            "limits": {
+              "minAmberVisible": "9/32",
+              "alphaByteClosedRange": [
+                224,
+                245
+              ],
+              "maxRgbDiff": 54
+            },
+            "convention": {
+              "depthOrder": "far to near by offset + slope*x, ties by name",
+              "coefficient": "own opacity times transmittance product of nearer panes",
+              "premultipliedRgb": "sum(original color * coefficient)",
+              "alpha": "sum(coefficients)",
+              "straightRgba8": "Math.round(premultipliedRgb / alpha); alpha byte Math.round(255*alpha)",
+              "backgroundDisplay": "round(straightChannel * alphaByte/255 + background * (1 - alphaByte/255))"
+            },
+            "adopted": {
+              "opacities": {
+                "Amber": "3/4",
+                "Teal": "1/4",
+                "Violet": "1/2"
+              },
+              "minAmberVisible": "9/32",
+              "minAmberVisibleAt": [
+                6,
+                1
+              ],
+              "amberWitnessCoefficients": [
+                {
+                  "at": [
+                    1,
+                    1
+                  ],
+                  "coefficient": "3/4"
+                },
+                {
+                  "at": [
+                    6,
+                    1
+                  ],
+                  "coefficient": "9/32"
+                }
+              ],
+              "alphaBytes": {
+                "min": 231,
+                "max": 231
+              },
+              "maxRgbDiff": 54,
+              "selection": "auto: feasible and Pareto-non-dominated; smallest maxRgbDiff, then largest minVisible"
+            },
+            "alternatives": [],
+            "enumeration": {
+              "choicesPerPane": [
+                "1/4",
+                "1/2",
+                "3/4"
+              ],
+              "assignmentsChecked": 27,
+              "feasibleCount": 1
+            }
+          }
+        }
+      }
+    ],
+    "enhancement": {
+      "mode": "ticket",
+      "opacities": {
+        "Amber": "3/4",
+        "Teal": "1/4",
+        "Violet": "1/2"
+      },
+      "witnesses": [
+        [
+          1,
+          1
+        ],
+        [
+          6,
+          1
+        ]
+      ],
+      "limits": {
+        "minVisible": "9/32",
+        "alphaByteRange": [
+          224,
+          245
+        ],
+        "maxRgbDiff": 54
+      },
+      "metrics": {
+        "opacities": {
+          "Amber": "3/4",
+          "Teal": "1/4",
+          "Violet": "1/2"
+        },
+        "minAmberVisible": "9/32",
+        "minAmberVisibleAt": [
+          6,
+          1
+        ],
+        "amberWitnessCoefficients": [
+          {
+            "at": [
+              1,
+              1
+            ],
+            "coefficient": "3/4"
+          },
+          {
+            "at": [
+              6,
+              1
+            ],
+            "coefficient": "9/32"
+          }
+        ],
+        "alphaBytes": {
+          "min": 231,
+          "max": 231
+        },
+        "maxRgbDiff": 54
+      },
+      "ticket": {
+        "schema": "glass-sort.work-order/v1",
+        "kind": "amber-enhancement-ticket",
+        "stock": "Crossing",
+        "scene": {
+          "stock": "Crossing",
+          "width": 8,
+          "height": 3,
+          "panes": [
+            {
+              "name": "Amber",
+              "color": [
+                240,
+                32,
+                32
+              ],
+              "slope": 5,
+              "offset": 0,
+              "opacity": "1/2"
+            },
+            {
+              "name": "Teal",
+              "color": [
+                32,
+                235,
+                110
+              ],
+              "slope": -5,
+              "offset": 35,
+              "opacity": "1/2"
+            },
+            {
+              "name": "Violet",
+              "color": [
+                50,
+                80,
+                240
+              ],
+              "slope": 0,
+              "offset": 11,
+              "opacity": "1/2"
+            }
+          ]
+        },
+        "witnesses": [
+          [
+            1,
+            1
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "limits": {
+          "minAmberVisible": "9/32",
+          "alphaByteClosedRange": [
+            224,
+            245
+          ],
+          "maxRgbDiff": 54
+        },
+        "convention": {
+          "depthOrder": "far to near by offset + slope*x, ties by name",
+          "coefficient": "own opacity times transmittance product of nearer panes",
+          "premultipliedRgb": "sum(original color * coefficient)",
+          "alpha": "sum(coefficients)",
+          "straightRgba8": "Math.round(premultipliedRgb / alpha); alpha byte Math.round(255*alpha)",
+          "backgroundDisplay": "round(straightChannel * alphaByte/255 + background * (1 - alphaByte/255))"
+        },
+        "adopted": {
+          "opacities": {
+            "Amber": "3/4",
+            "Teal": "1/4",
+            "Violet": "1/2"
+          },
+          "minAmberVisible": "9/32",
+          "minAmberVisibleAt": [
+            6,
+            1
+          ],
+          "amberWitnessCoefficients": [
+            {
+              "at": [
+                1,
+                1
+              ],
+              "coefficient": "3/4"
+            },
+            {
+              "at": [
+                6,
+                1
+              ],
+              "coefficient": "9/32"
+            }
+          ],
+          "alphaBytes": {
+            "min": 231,
+            "max": 231
+          },
+          "maxRgbDiff": 54,
+          "selection": "auto: feasible and Pareto-non-dominated; smallest maxRgbDiff, then largest minVisible"
+        },
+        "alternatives": [],
+        "enumeration": {
+          "choicesPerPane": [
+            "1/4",
+            "1/2",
+            "3/4"
+          ],
+          "assignmentsChecked": 27,
+          "feasibleCount": 1
+        }
+      }
+    }
+  },
+  "check": "3b043fd5"
+}

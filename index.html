@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
   <title>Glass Sort</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="src/app.mjs"></script>
@@ -10,7 +11,7 @@
 <body>
   <header class="masthead">
     <div><h1>Glass Sort</h1><p>Transparent pane render desk</p></div>
-    <div class="actions"><label class="upload">Open board<input id="open" type="file" accept="application/json"></label><button id="save">Save board</button></div>
+    <div class="actions"><label class="upload">Open board<input id="open" type="file" accept="application/json"></label><button id="save">Save board</button><a class="button-link" href="station.html">Independent display station</a></div>
   </header>
   <main>
     <section class="setup" aria-labelledby="scene-title">
@@ -29,6 +30,54 @@
       <p id="comparison" class="status"></p>
       <label>Inspect camera column<select id="column"></select></label>
       <p id="point" class="status"></p>
+    </section>
+    <section class="enhance" aria-labelledby="enhance-title">
+      <div class="section-head">
+        <h2 id="enhance-title">Amber enhancement work order · 增强采用</h2>
+        <output id="enhance-id">No ticket solved</output>
+      </div>
+      <div class="actions wo-fields">
+        <label>Witness 1 (x,y)
+          <span class="coord"><input id="wo-w1x" type="number" min="0" max="7" step="1" value="1" aria-label="Witness one x"><input id="wo-w1y" type="number" min="0" max="2" step="1" value="1" aria-label="Witness one y"></span>
+        </label>
+        <label>Witness 2 (x,y)
+          <span class="coord"><input id="wo-w2x" type="number" min="0" max="7" step="1" value="6" aria-label="Witness two x"><input id="wo-w2y" type="number" min="0" max="2" step="1" value="1" aria-label="Witness two y"></span>
+        </label>
+        <label>Min Amber visible
+          <select id="wo-minvis"><option value="3/16" selected>3/16</option><option value="9/32">9/32</option></select>
+        </label>
+        <label>Alpha byte closed range
+          <span class="coord"><input id="wo-alpha-lo" type="number" min="0" max="255" step="1" value="224" aria-label="Alpha byte lower bound"><span>–</span><input id="wo-alpha-hi" type="number" min="0" max="255" step="1" value="245" aria-label="Alpha byte upper bound"></span>
+        </label>
+        <label>Max RGB Δ<sup>全图</sup><input id="wo-maxdiff" type="number" min="0" max="255" step="1" value="60"></label>
+      </div>
+      <div class="actions">
+        <button id="wo-trial">First trial · Amber 3/4 only</button>
+        <button id="wo-solve" class="primary">Solve hard lines &amp; adopt · 求解并采用</button>
+        <button id="wo-export-ticket" disabled>Export work-order JSON · 导出小工单</button>
+        <button id="wo-export-png" disabled>Export adopted PNG · 导出采用 PNG</button>
+      </div>
+      <p id="wo-notice" class="status" aria-live="polite"></p>
+      <div class="wo-grid">
+        <div>
+          <table id="wo-witness-table" class="data-table">
+            <thead><tr><th>Witness</th><th>Far → near</th><th>Amber coefficient</th><th>Adopted RGBA</th><th>Old reference RGBA</th><th>Channel Δ</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <table id="wo-candidate-table" class="data-table">
+            <thead><tr><th>Adopt?</th><th>Amber</th><th>Teal</th><th>Violet</th><th>Min visible</th><th>Alpha bytes</th><th>Max RGB Δ</th><th>Pareto</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <figure class="alt-figure">
+          <canvas id="alternative" width="8" height="3" aria-label="Alternative candidate real PNG preview"></canvas>
+          <figcaption id="alternative-caption">Pick a candidate’s “View real image” to see its actual 8×3 render and error; this never replaces the current adoption.</figcaption>
+        </figure>
+      </div>
+      <details class="contrib-details">
+        <summary>Every pixel’s three contribution coefficients and original colors · 每像素三贡献与原色</summary>
+        <div id="contributions" class="contrib-grid"></div>
+      </details>
     </section>
     <section aria-labelledby="monitor-title">
       <div class="section-head"><h2 id="monitor-title">Display receipt</h2><output id="verdict">Connect a display</output></div>

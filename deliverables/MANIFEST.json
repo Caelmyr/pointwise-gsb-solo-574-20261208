@@ -1,0 +1,225 @@
+{
+  "generatedBy": "tools/build-artifacts.mjs",
+  "taskBranch": "gsb_solo_574_2",
+  "scene": {
+    "stock": "Crossing",
+    "width": 8,
+    "height": 3,
+    "colors": [
+      [
+        240,
+        32,
+        32
+      ],
+      [
+        32,
+        235,
+        110
+      ],
+      [
+        50,
+        80,
+        240
+      ]
+    ]
+  },
+  "anchors": {
+    "baseline": {
+      "(1,1)": "156,75,103,223",
+      "(6,1)": "67,162,136,223"
+    },
+    "amberTrial3q": {
+      "(1,1)": "201,52,65,239",
+      "(6,1)": "78,153,129,239",
+      "amberCoefficients": {
+        "(1,1)": "3/4",
+        "(6,1)": "3/16"
+      }
+    }
+  },
+  "defaultTicket": {
+    "limits": {
+      "minVisible": "3/16",
+      "alphaByteRange": [
+        224,
+        245
+      ],
+      "maxRgbDiff": 60
+    },
+    "autoAdopted": {
+      "opacities": {
+        "Amber": "3/4",
+        "Teal": "1/2",
+        "Violet": "1/2"
+      },
+      "minVisible": "3/16",
+      "at": [
+        6,
+        1
+      ],
+      "alpha": [
+        239,
+        239
+      ],
+      "maxRgbDiff": 45
+    },
+    "pareto": [
+      {
+        "opacities": {
+          "Amber": "3/4",
+          "Teal": "1/2",
+          "Violet": "1/2"
+        },
+        "minVisible": "3/16",
+        "at": [
+          6,
+          1
+        ],
+        "alpha": [
+          239,
+          239
+        ],
+        "maxRgbDiff": 45
+      },
+      {
+        "opacities": {
+          "Amber": "3/4",
+          "Teal": "1/4",
+          "Violet": "1/2"
+        },
+        "minVisible": "9/32",
+        "at": [
+          6,
+          1
+        ],
+        "alpha": [
+          231,
+          231
+        ],
+        "maxRgbDiff": 54
+      }
+    ]
+  },
+  "strictTicket": {
+    "limits": {
+      "minVisible": "9/32",
+      "alphaByteRange": [
+        224,
+        245
+      ],
+      "maxRgbDiff": 54
+    },
+    "adopted": {
+      "opacities": {
+        "Amber": "3/4",
+        "Teal": "1/4",
+        "Violet": "1/2"
+      },
+      "minVisible": "9/32",
+      "at": [
+        6,
+        1
+      ],
+      "alpha": [
+        231,
+        231
+      ],
+      "maxRgbDiff": 54
+    },
+    "infeasibleAtMaxRgbDiff": 53
+  },
+  "station": {
+    "red": {
+      "deviations": [
+        44,
+        44
+      ],
+      "verdict": "Accepted"
+    },
+    "black": {
+      "deviations": [
+        52,
+        44
+      ],
+      "verdict": "Rejected"
+    },
+    "threshold": 45
+  },
+  "files": [
+    {
+      "path": "deliverables/reference/glass-sort-reference-crossing-all-half.png",
+      "sha256": "4849c59805820ab74862da3dacf11c402cb5b6ee35293a254e07e7ca8cc12353",
+      "bytes": 88
+    },
+    {
+      "path": "deliverables/reference/reference-rgba8.json",
+      "sha256": "c06898b3752fee7b7590a910015f20a8fac51aa04afd9cd9de15a036e2bdd4cf",
+      "bytes": 1370
+    },
+    {
+      "path": "deliverables/archive/glass-sort-board-baseline.json",
+      "sha256": "c36ec4292394c5a99da62fdc01ee7565298b6ed732173972a824877185261471",
+      "bytes": 2909
+    },
+    {
+      "path": "deliverables/archive/display-receipt-verified.json",
+      "sha256": "ed6491965c5ed353c548f53326354d3f1af114c847fe750ad89b811833480106",
+      "bytes": 602
+    },
+    {
+      "path": "deliverables/archive/display-receipt-covered-pending.json",
+      "sha256": "53fe5bbd34d7cfab998fd83a8dca265d4910b3df767904b209e2b096101685dd",
+      "bytes": 535
+    },
+    {
+      "path": "deliverables/archive/display-receipt-offset.json",
+      "sha256": "5f4e099382f5e9a244dd923d8a2aad57e44e51d31b4b8ff9994e7fbdf2cc70b8",
+      "bytes": 600
+    },
+    {
+      "path": "deliverables/experiment/glass-sort-amber-trial-a34.png",
+      "sha256": "0e0df4ddd21f3e68de23147627dc32557c2d979b9ec1d280ebb8263e661ed8d0",
+      "bytes": 88
+    },
+    {
+      "path": "deliverables/adopted/glass-sort-work-order-default-3-16.json",
+      "sha256": "56628dcdef63bde5afa0b9f16b159a75500640be8a2e8ab08172b6577efe43cb",
+      "bytes": 2770
+    },
+    {
+      "path": "deliverables/adopted/alternative-maxdiff45-vis3-16.png",
+      "sha256": "0e0df4ddd21f3e68de23147627dc32557c2d979b9ec1d280ebb8263e661ed8d0",
+      "bytes": 88
+    },
+    {
+      "path": "deliverables/adopted/glass-sort-work-order-crossing.json",
+      "sha256": "c8f008ff78656864e97148de1e5c3ffdab18cc0b768565cc0178ed385cb4e084",
+      "bytes": 2200
+    },
+    {
+      "path": "deliverables/adopted/glass-sort-adopted-crossing-9-32.png",
+      "sha256": "8bfe050b701054f7a43e68f6106052d62d6cdd15b8e835b6ef4bc44e66105764",
+      "bytes": 88
+    },
+    {
+      "path": "deliverables/archive/glass-sort-adopted-board.json",
+      "sha256": "1e8b11e938942b924ebdea0868d8b218ff330d00d83de9f2c82a1fa7563c36d7",
+      "bytes": 15874
+    },
+    {
+      "path": "deliverables/station/red-station-receipt.json",
+      "sha256": "8aa48ed6e3ed5c96f74c01818fc57212b9508330061a6bea469107a1119a0643",
+      "bytes": 3795
+    },
+    {
+      "path": "deliverables/station/black-station-receipt.json",
+      "sha256": "94d619285aa86731bbd295fbc152ac82c15c0c9f3b0febc084c3966b9e67758e",
+      "bytes": 3794
+    },
+    {
+      "path": "deliverables/station/ledger-continuation.json",
+      "sha256": "f50bb3a3ed450070e766cab562350dee400791b6d80f7511a1aba4743881a883",
+      "bytes": 3881
+    }
+  ]
+}

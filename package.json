@@ -1,0 +1,16 @@
+{
+  "name": "glass-sort",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Glass Sort transparent pane render desk with Amber enhancement work orders and an independent display station",
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "test": "node --test --test-reporter=tap",
+    "test:baseline": "node --test --test-reporter=tap test/glass.test.mjs",
+    "artifacts": "node tools/build-artifacts.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

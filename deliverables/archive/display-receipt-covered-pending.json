@@ -1,0 +1,39 @@
+{
+  "source": "GS-57420002/1-full",
+  "display": "Covered",
+  "serial": "CV-74",
+  "readings": [
+    {
+      "stamp": "CV-74/1",
+      "origin": [
+        0,
+        -2
+      ],
+      "local": [
+        1,
+        3
+      ],
+      "missing": false,
+      "rgba": [
+        156,
+        75,
+        103,
+        223
+      ]
+    },
+    {
+      "stamp": "CV-74/2",
+      "origin": [
+        0,
+        -2
+      ],
+      "local": [
+        4,
+        3
+      ],
+      "missing": true,
+      "rgba": null
+    }
+  ],
+  "result": "Pending"
+}

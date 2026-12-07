@@ -1,0 +1,212 @@
+{
+  "checks": [
+    {
+      "name": "desk: full reference drawn with zero error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desk: baseline witness rows render",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "desk: baseline (1,1) RGBA 156,75,103,223",
+      "ok": true,
+      "detail": "(1, 1)\tTeal → Violet → Amber\t1/2 · 0.5000\t156, 75, 103, 223\t156, 75, 103, 223\t0"
+    },
+    {
+      "name": "desk: baseline (6,1) RGBA 67,162,136,223",
+      "ok": true,
+      "detail": "(6, 1)\tAmber → Violet → Teal\t1/8 · 0.1250\t67, 162, 136, 223\t67, 162, 136, 223\t0"
+    },
+    {
+      "name": "trial: notice reports weights and anchor colors",
+      "ok": true,
+      "detail": "第一笔新动作已真实重绘：仅 Amber=3/4，Teal/Violet 仍 1/2。Amber 实贡献系数 (1,1)=3/4、(6,1)=3/16；两点真实 RGBA (1,1) [201, 52, 65, 239]；(6,1) [78, 153, 129, 239]。"
+    },
+    {
+      "name": "trial: witness (1,1) shows coefficient 3/4 and [201,52,65,239]",
+      "ok": true,
+      "detail": "(1, 1)\tTeal → Violet → Amber\t3/4 · 0.7500\t201, 52, 65, 239\t156, 75, 103, 223\t45"
+    },
+    {
+      "name": "trial: witness (6,1) shows coefficient 3/16 and [78,153,129,239]",
+      "ok": true,
+      "detail": "(6, 1)\tAmber → Violet → Teal\t3/16 · 0.1875\t78, 153, 129, 239\t67, 162, 136, 223\t11"
+    },
+    {
+      "name": "trial: all 24 pixels show three contribution rows",
+      "ok": true,
+      "detail": "24"
+    },
+    {
+      "name": "trial: two witness cells highlighted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "default ticket: adopts (45, 3/16) trial triple",
+      "ok": true,
+      "detail": "系统自行采用：Amber 3/4 · Teal 1/2 · Violet 1/2；两见证最小 Amber 系数 3/16（下限 3/16），alpha 字节 239–239（闭区间 224–245），全图最大 RGB Δ 45（硬上限 60）。枚举 27 组，可行 2 组，非支配 2 件；已立即全图重绘真实 PNG。"
+    },
+    {
+      "name": "default ticket: live state opacities are the 45 piece",
+      "ok": true,
+      "detail": "{'Amber': '3/4', 'Teal': '1/2', 'Violet': '1/2'}"
+    },
+    {
+      "name": "default ticket: two feasible Pareto candidate rows",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "default ticket: table lists (54, 9/32) alternative",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "default ticket: current adoption badged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "alternative preview: caption shows 54 and 9/32",
+      "ok": true,
+      "detail": "Preview only · Amber 3/4 / Teal 1/4 / Violet 1/2 · min Amber visible 9/32 at (6, 1) · alpha 231–231 · max RGB Δ 54 vs the all-1/2 reference. Current adoption is unchanged."
+    },
+    {
+      "name": "alternative preview: canvas holds the real 8x3 render",
+      "ok": true,
+      "detail": "opaque-ish alpha pixels=24"
+    },
+    {
+      "name": "alternative preview: does not replace current adoption",
+      "ok": true,
+      "detail": "{'Amber': '3/4', 'Teal': '1/2', 'Violet': '1/2'}"
+    },
+    {
+      "name": "strict ticket: adopts {A3/4,T1/4,V1/2} at (54, 9/32)",
+      "ok": true,
+      "detail": "系统自行采用：Amber 3/4 · Teal 1/4 · Violet 1/2；两见证最小 Amber 系数 9/32（下限 9/32），alpha 字节 231–231（闭区间 224–245），全图最大 RGB Δ 54（硬上限 54）。枚举 27 组，可行 1 组，非支配 1 件；已立即全图重绘真实 PNG。"
+    },
+    {
+      "name": "strict ticket: live state is the strict triple",
+      "ok": true,
+      "detail": "{'Amber': '3/4', 'Teal': '1/4', 'Violet': '1/2'}"
+    },
+    {
+      "name": "strict ticket: exactly one candidate row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "d53: reports infeasible and keeps previous piece",
+      "ok": true,
+      "detail": "无可行设置（枚举 27 个三档组合，0 个满足全部硬线）；保留上一张成件 GS-F9A418D8/4-enhance（Amber 3/4 / Teal 1/4 / Violet 1/2）。"
+    },
+    {
+      "name": "d53: state still holds the strict adopted board",
+      "ok": true,
+      "detail": "{'Amber': '3/4', 'Teal': '1/4', 'Violet': '1/2'} GS-F9A418D8/4-enhance"
+    },
+    {
+      "name": "d53: candidate table cleared",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desk: legacy Draw order still works after enhancement",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "station: all 11 identity/hard-line checks pass from browser downloads",
+      "ok": true,
+      "detail": "ok=11 bad=0"
+    },
+    {
+      "name": "station: verification flag true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "station red point1: display RGB [212,42,57] vs ref [168,66,90]",
+      "ok": true,
+      "detail": "Read witness 1 · (1, 1) | Witness 1 @ (1, 1) · Δmax 44 ≤45 ✓ | received PNG RGBA [207, 46, 63, 231] → display RGB [212, 42, 57] | old reference RGBA [156, 75, 103, 223] → display RGB [168, 66, 90] | per-channel display deltas [44, 24, 33]"
+    },
+    {
+      "name": "station red: second read becomes enabled after first point is saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "station: first evidence persisted to localStorage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "station reopen: first red reading restored from ledger",
+      "ok": true,
+      "detail": "Read witness 1 · (1, 1) | Witness 1 @ (1, 1) · Δmax 44 ≤45 ✓ | received PNG RGBA [207, 46, 63, 231] → display RGB [212, 42, 57] | old reference RGBA [156, 75, 103, 223] → display RGB [168, 66, 90] | per-channel display deltas [44, 24, 33]"
+    },
+    {
+      "name": "station reopen: second red button now enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "station red: both points 44/44 -> Accepted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "station black point1: deviation 52 with display [188,42,57]",
+      "ok": true,
+      "detail": "Read witness 1 · (1, 1) | Witness 1 @ (1, 1) · Δmax 52 >45 ✗ | received PNG RGBA [207, 46, 63, 231] → display RGB [188, 42, 57] | old reference RGBA [156, 75, 103, 223] → display RGB [136, 66, 90] | per-channel display deltas [52, 24, 33]"
+    },
+    {
+      "name": "station: red and black sessions coexist under distinct keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "station switch: default-45 package verified and loaded",
+      "ok": true,
+      "detail": "{'Amber': '3/4', 'Teal': '1/2', 'Violet': '1/2'}"
+    },
+    {
+      "name": "station switch: new piece has no restored red reads",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "station switch: second read gated again for the new piece",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "station switch: new piece key has no ledger session; strict sessions retained",
+      "ok": true,
+      "detail": "{'key': 'red|png=9697f6b4|ticket=d630f6c8', 'sessions': ['red|png=64a11e81|ticket=b3364612', 'black|png=64a11e81|ticket=b3364612']}"
+    },
+    {
+      "name": "station sample: bundled adopted sample loads and verifies over HTTP",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 39,
+  "total": 39,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "downloads": [
+    "browser-adopted-default-45.png",
+    "browser-adopted-strict932.png",
+    "browser-baseline-reference.png",
+    "browser-black-station-receipt.json",
+    "browser-red-station-receipt.json",
+    "browser-work-order-default.json",
+    "browser-work-order-strict.json"
+  ]
+}

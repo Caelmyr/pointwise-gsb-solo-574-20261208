@@ -1,0 +1,167 @@
+{
+  "schema": "glass-sort.ledger-continuation/v1",
+  "note": "Session 1 saves red witness 1; after reload the same ledger restores it and session 2 reads witness 2. Keys bind station + PNG fingerprint + ticket fingerprint.",
+  "redKey": "red|png=64a11e81|ticket=b3364612",
+  "blackKey": "black|png=64a11e81|ticket=b3364612",
+  "otherPieceKey": "red|png=deadbeef|ticket=b3364612",
+  "afterFirstPointSaved": {
+    "version": 1,
+    "sessions": {
+      "red|png=64a11e81|ticket=b3364612": {
+        "stationId": "red",
+        "pngFingerprint": "64a11e81",
+        "ticketFingerprint": "b3364612",
+        "readings": {
+          "0": {
+            "index": 0,
+            "coordinate": [
+              1,
+              1
+            ],
+            "stationId": "red",
+            "background": [
+              255,
+              0,
+              0
+            ],
+            "actualRgba": [
+              207,
+              46,
+              63,
+              231
+            ],
+            "referenceRgba": [
+              156,
+              75,
+              103,
+              223
+            ],
+            "actualDisplay": [
+              212,
+              42,
+              57
+            ],
+            "referenceDisplay": [
+              168,
+              66,
+              90
+            ],
+            "channelDeltas": [
+              44,
+              24,
+              33
+            ],
+            "deviation": 44,
+            "acceptedPoint": true,
+            "savedAt": "2026-12-07T00:00:00.000Z"
+          }
+        },
+        "lastSavedAt": "1970-01-01T00:00:00.000Z"
+      }
+    }
+  },
+  "afterSecondPointComplete": {
+    "version": 1,
+    "sessions": {
+      "red|png=64a11e81|ticket=b3364612": {
+        "stationId": "red",
+        "pngFingerprint": "64a11e81",
+        "ticketFingerprint": "b3364612",
+        "readings": {
+          "0": {
+            "index": 0,
+            "coordinate": [
+              1,
+              1
+            ],
+            "stationId": "red",
+            "background": [
+              255,
+              0,
+              0
+            ],
+            "actualRgba": [
+              207,
+              46,
+              63,
+              231
+            ],
+            "referenceRgba": [
+              156,
+              75,
+              103,
+              223
+            ],
+            "actualDisplay": [
+              212,
+              42,
+              57
+            ],
+            "referenceDisplay": [
+              168,
+              66,
+              90
+            ],
+            "channelDeltas": [
+              44,
+              24,
+              33
+            ],
+            "deviation": 44,
+            "acceptedPoint": true,
+            "savedAt": "2026-12-07T00:00:00.000Z"
+          },
+          "1": {
+            "index": 1,
+            "coordinate": [
+              6,
+              1
+            ],
+            "stationId": "red",
+            "background": [
+              255,
+              0,
+              0
+            ],
+            "actualRgba": [
+              104,
+              108,
+              140,
+              231
+            ],
+            "referenceRgba": [
+              67,
+              162,
+              136,
+              223
+            ],
+            "actualDisplay": [
+              118,
+              98,
+              127
+            ],
+            "referenceDisplay": [
+              91,
+              142,
+              119
+            ],
+            "channelDeltas": [
+              27,
+              44,
+              8
+            ],
+            "deviation": 44,
+            "acceptedPoint": true,
+            "savedAt": "2026-12-07T00:01:00.000Z"
+          }
+        },
+        "lastSavedAt": "1970-01-01T00:00:00.000Z"
+      }
+    }
+  },
+  "continuationVerdict": "Accepted",
+  "isolation": {
+    "blackStationHasNoEvidence": true,
+    "otherPieceHasNoEvidence": true
+  }
+}

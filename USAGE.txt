@@ -8,5 +8,79 @@ render the per-pixel reference. Inspect a screen pixel to compare the resulting
 colors. Save a rendered board, connect a display, and read its first window.
 Save the board again and open it in a separate window to continue the reading.
 
-Run the existing tests with `node --test --test-reporter=tap test/glass.test.mjs`.
+Run the original regression suite with
+`node --test --test-reporter=tap test/glass.test.mjs`.
+Run the whole regression set (original + enhancement + station + delivered
+artifacts) with `node --test --test-reporter=tap` (62 tests).
 The application and tests use files and tools already present in the environment.
+
+--- Amber enhancement work order (gsb_solo_574_2) ---
+
+On the desk page (index.html), in the "Amber enhancement work order" panel:
+
+1. Keep Pane set = Crossing and click Mount panes, then Draw full reference.
+   The old all-1/2 reference anchors are (1,1) = [156,75,103,223] and
+   (6,1) = [67,162,136,223].
+2. Click "First trial · Amber 3/4 only". Only Amber changes 1/2 -> 3/4; the
+   real redrawn PNG gives (1,1) = [201,52,65,239] with Amber coefficient 3/4
+   and (6,1) = [78,153,129,239] with Amber coefficient 3/16. The witness
+   table and the expandable per-pixel contribution grid show every pixel's
+   three exact coefficients together with the original pane colors.
+3. The default ticket is witnesses (1,1),(6,1), min Amber visible 3/16,
+   alpha bytes closed interval 224-245, max RGB delta 60. "Solve hard lines &
+   adopt" enumerates all 3^3 = 27 uniform opacity settings
+   {1/4,1/2,3/4} per pane and immediately adopts a Pareto-non-dominated setting
+   (auto policy: smallest whole-image max RGB delta, then largest min
+   visibility). For the default ticket the two non-dominated pieces are
+   (max ΔRGB 45, min visible 3/16) = Amber 3/4 / Teal 1/2 / Violet 1/2 and
+   (max ΔRGB 54, min visible 9/32) = Amber 3/4 / Teal 1/4 / Violet 1/2.
+   "View real image" previews any candidate's actual 8x3 render and error
+   without replacing the current adoption; "Adopt" switches to it for real.
+4. Set Min Amber visible = 9/32 and Max RGB Δ = 54 and solve: the strict piece
+   {Amber 3/4, Teal 1/4, Violet 1/2} is the unique solution
+   ((1,1) = [207,46,63,231], (6,1) = [104,108,140,231], alpha byte 231).
+   Set Max RGB Δ = 53 and solve: no assignment satisfies the hard lines and
+   the previous adopted board stays on screen.
+5. "Export work-order JSON" downloads the small ticket (original scene, actual
+   opacities, two witnesses, hard limits, adopted metrics and alternatives);
+   "Export adopted PNG" downloads the real 8x3 transparent RGBA8 frame.
+
+Switching the pane set (Crossing / Reverse slope) or editing the two witness
+coordinates recomputes every coefficient from the real far-to-near depth order;
+an infeasible ticket keeps the last adopted piece.
+
+--- Independent display station (station.html) ---
+
+Open http://localhost:8000/station.html. Import the adopted PNG and the
+work-order JSON (or click "Load bundled adopted sample" when serving this
+directory). The station decodes the received PNG bytes exactly (its own PNG
+decoder, not a canvas readback), recomputes the adopted composite and the
+all-1/2 reference from the recorded scene, and checks identity plus every hard
+limit. For the red [255,0,0] and black [0,0,0] stations it composites each
+witness's actual/received RGBA8 and the old reference over the local opaque
+background with round(src*alpha/255 + bg*(1-alpha/255)), then compares the
+display RGB per channel. For the strict 9/32 piece the red station reads
+deviations 44,44 (Accepted, both <= 45) and the black station reads 52,44
+(Rejected; point one exceeds 45).
+
+First-point evidence is saved in localStorage under a key bound to station id
++ PNG fingerprint + ticket fingerprint. Reload the page and re-import the same
+files to continue the second witness; switching station or imported piece
+starts without borrowing old evidence. Each station can export its receipt JSON.
+The legacy desk Display receipt panel (Verified/Offset/Covered) is unchanged;
+the Covered dock's masked second window stays Pending.
+
+--- Reproducible artifacts and checks ---
+
+- `node tools/build-artifacts.mjs` regenerates everything under
+  `deliverables/` (old reference PNG, trial PNG, adopted strict PNG + ticket,
+  default ticket + Pareto alternative PNG, board archives, legacy display
+  receipts, red/black station receipts, ledger-continuation record, MANIFEST
+  with sha256) and asserts all brief anchor numbers.
+- `node --test --test-reporter=tap` runs 62 tests: the original 36 baseline
+  tests plus `test/enhance.test.mjs`, `test/station.test.mjs` and
+  `test/artifacts.test.mjs` (the last verifies the shipped files).
+- `tools/e2e_check.py` drives the real pages with the bundled
+  chrome-headless-shell (Playwright in /opt/pointwise-env); it reproduces all
+  39 browser checks and saves browser downloads/receipts under
+  `deliverables/browser-downloads/`.
