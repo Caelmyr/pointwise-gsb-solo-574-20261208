@@ -1,0 +1,12 @@
+Glass Sort
+
+From this directory, start the local page with `python3 -m http.server 8000`.
+Open http://localhost:8000 in an ordinary browser.
+
+To see the existing modes, mount Crossing, render a single order, and then
+render the per-pixel reference. Inspect a screen pixel to compare the resulting
+colors. Save a rendered board, connect a display, and read its first window.
+Save the board again and open it in a separate window to continue the reading.
+
+Run the existing tests with `node --test --test-reporter=tap test/glass.test.mjs`.
+The application and tests use files and tools already present in the environment.

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glass Sort</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div><h1>Glass Sort</h1><p>Transparent pane render desk</p></div>
+    <div class="actions"><label class="upload">Open board<input id="open" type="file" accept="application/json"></label><button id="save">Save board</button></div>
+  </header>
+  <main>
+    <section class="setup" aria-labelledby="scene-title">
+      <div class="section-head"><h2 id="scene-title">Camera</h2><output id="source"></output></div>
+      <div class="actions"><label>Pane set<select id="stock"><option>Crossing</option><option>Reverse slope</option></select></label><button id="mount">Mount panes</button></div>
+      <ul id="panes" class="panes"></ul>
+      <p id="notice" class="status" aria-live="polite"></p>
+    </section>
+    <section aria-labelledby="render-title">
+      <div class="section-head"><h2 id="render-title">Composition</h2><output id="render-id">No rendered board</output></div>
+      <div class="frame-grid">
+        <figure><canvas id="reference" width="8" height="3" aria-label="Per-pixel depth reference"></canvas><figcaption>Camera reference</figcaption></figure>
+        <figure><canvas id="actual" width="8" height="3" aria-label="Current rendered board"></canvas><figcaption>Rendered board</figcaption></figure>
+      </div>
+      <div class="actions"><label>Far to near<select id="order"></select></label><button id="print" class="primary">Draw order</button><button id="full">Draw full reference</button><button id="png">Export board PNG</button></div>
+      <p id="comparison" class="status"></p>
+      <label>Inspect camera column<select id="column"></select></label>
+      <p id="point" class="status"></p>
+    </section>
+    <section aria-labelledby="monitor-title">
+      <div class="section-head"><h2 id="monitor-title">Display receipt</h2><output id="verdict">Connect a display</output></div>
+      <div class="actions"><label>Display<select id="display"><option>Verified</option><option>Offset</option><option>Covered</option></select></label><button id="connect">Connect rendered board</button><button id="capture" class="primary">Read next window</button><button id="ticket">Export receipt</button></div>
+      <ol id="readings"></ol>
+    </section>
+  </main>
+</body>
+</html>
